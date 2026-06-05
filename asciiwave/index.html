@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<a id="gamescreen"></a>
+
+<script>
+
+const Ctn = document.getElementById("gamescreen");
+Ctn.textContent = "what";
+
+
+let yPos = [10];
+let pressedKey = false;
+
+const FPS = 30;
+
+// 1. Create a reusable sleep function
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// 2. Use it inside an async function
+async function renderFrame(frame) {
+if (pressedKey == true) yPos++; else yPos = yPos - 1;
+
+    Ctn.textContent = String(yPos);
+    
+}
+
+async function mainGame() {
+
+for (let i = 0; i < 10; i++) {
+renderFrame(i)
+    await sleep(200); 
+}
+}
+document.addEventListener("keypress", pressedKey = true);
+
+
+mainGame();
+
+</script>
+</body>
+</html>
